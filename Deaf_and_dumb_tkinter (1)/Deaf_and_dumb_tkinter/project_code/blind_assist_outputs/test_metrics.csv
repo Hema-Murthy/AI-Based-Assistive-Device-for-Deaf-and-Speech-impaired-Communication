@@ -1,0 +1,2 @@
+window_accuracy,file_accuracy,test_loss,n_test_windows,n_test_files
+0.5769230769230769,0.65625,1.4846056699752808,286,32

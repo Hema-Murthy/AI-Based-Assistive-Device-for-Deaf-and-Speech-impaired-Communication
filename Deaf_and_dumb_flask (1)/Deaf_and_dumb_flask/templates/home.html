@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+
+<header class="shell hero">
+  <div>
+    <div class="eyebrow-row"><span class="dot"></span> Real-time sound awareness</div>
+    <h1>Hearing the room, <span class="accent">so you don't have to miss it.</span></h1>
+    <p class="lede">
+      {{ app_title }} listens for the sounds that matter &mdash; alarms, knocks,
+      a crying baby, a ringing phone &mdash; and turns them into something you
+      can see and act on, instantly.
+    </p>
+    <div class="hero-cta">
+      {% if current_user %}
+        <a class="btn btn-primary" href="{{ url_for('predict') }}">Open the predict tool</a>
+        <a class="btn btn-ghost" href="{{ url_for('dashboard') }}">View dashboard</a>
+      {% else %}
+        <a class="btn btn-primary" href="{{ url_for('register') }}">Create a free account</a>
+        <a class="btn btn-ghost" href="{{ url_for('login') }}">I already have one</a>
+      {% endif %}
+    </div>
+    <div class="hero-chips">
+      {% for name in ["Fire alarm","Doorbell","Siren","Baby crying","Phone ringing","Door knock","Vehicle horn","Security alarm","Alarm clock"] %}
+        <span class="chip"><span class="glow"></span>{{ name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="wave-stage">
+    <div class="wave-stage-head">
+      <span class="label">LIVE INPUT</span>
+      <span class="pill">listening</span>
+    </div>
+    <div class="equalizer">
+      {% for i in range(22) %}<span></span>{% endfor %}
+    </div>
+    <p class="wave-caption">Every incoming sound is scored across nine everyday classes in under a second.</p>
+  </div>
+</header>
+
+<section class="shell section-tight">
+  <div class="section-head">
+    <h2>From sound to signal in three steps</h2>
+    <p>Whether it's a file you already have or a sound happening right now, the path to an answer is the same.</p>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Capture the sound</h3>
+      <p>Upload a recording or record a few seconds live from your browser's microphone &mdash; no extra software to install.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>The model listens</h3>
+      <p>A trained classifier scores the clip against nine environmental sound classes and picks out the most likely match.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>You get the result</h3>
+      <p>A clear label, a confidence score, and a matching icon appear instantly &mdash; logged to your dashboard for later.</p>
+    </div>
+  </div>
+</section>
+
+<section class="shell section-tight">
+  <div class="section-head">
+    <h2>Three tools, one workspace</h2>
+    <p>Everything lives behind a single login, built around how you'll actually use it day to day.</p>
+  </div>
+  <div class="modules">
+    <div class="rail-card">
+      <div class="module-icon">🎧</div>
+      <h3>Sound classification</h3>
+      <p>Upload audio or record live to identify fire alarms, doorbells, sirens, crying, and more &mdash; with a confidence breakdown per class.</p>
+    </div>
+    <div class="rail-card v2">
+      <div class="module-icon">🗣️</div>
+      <h3>Text to speech</h3>
+      <p>Type a message and have it spoken aloud in English, Kannada, or Hindi &mdash; useful for replying in a conversation out loud.</p>
+    </div>
+    <div class="rail-card v3">
+      <div class="module-icon">⌨️</div>
+      <h3>Speech to text</h3>
+      <p>Speak into your microphone and watch it appear as text in real time, so you can follow a conversation as it happens.</p>
+    </div>
+  </div>
+</section>
+
+<section class="shell section-tight">
+  <div class="cta-band">
+    <div>
+      <h2 style="margin-bottom:6px;">Ready to try it?</h2>
+      <p style="margin-bottom:0;">Set up an account in under a minute &mdash; no credit card, nothing to configure.</p>
+    </div>
+    {% if current_user %}
+      <a class="btn btn-primary" href="{{ url_for('predict') }}">Open the predict tool</a>
+    {% else %}
+      <a class="btn btn-primary" href="{{ url_for('register') }}">Get started free</a>
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

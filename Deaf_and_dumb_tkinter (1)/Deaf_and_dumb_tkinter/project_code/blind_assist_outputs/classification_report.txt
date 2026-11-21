@@ -1,0 +1,15 @@
+                precision    recall  f1-score   support
+
+   Alarm Clock     0.9231    0.3243    0.4800        37
+   Baby crying     0.9245    0.9074    0.9159       108
+    Door knock     0.1935    1.0000    0.3243         6
+      Doorbell     0.3125    0.7143    0.4348         7
+    Fire alarm     0.4545    0.3676    0.4065        68
+ Phone ringing     0.6364    0.2414    0.3500        29
+Security alarm     0.0000    0.0000    0.0000        14
+         Siren     0.1628    0.5833    0.2545        12
+  Vehicle horn     0.7143    1.0000    0.8333         5
+
+      accuracy                         0.5769       286
+     macro avg     0.4802    0.5709    0.4444       286
+  weighted avg     0.6722    0.5769    0.5828       286

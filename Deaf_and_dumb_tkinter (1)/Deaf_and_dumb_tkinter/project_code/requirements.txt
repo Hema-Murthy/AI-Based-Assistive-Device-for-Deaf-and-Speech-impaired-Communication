@@ -1,0 +1,12 @@
+tensorflow
+librosa
+numpy
+sounddevice
+soundfile
+pyttsx3
+gTTS
+mutagen
+pygame
+SpeechRecognition
+pyaudio
+Pillow

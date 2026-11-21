@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% block title %}Predict &mdash; {{ app_title }}{% endblock %}
+{% block content %}
+<div class="shell section-tight">
+
+  <div class="predict-head">
+    <div>
+      <h1 style="margin-bottom:4px;">Predict &amp; communicate</h1>
+      <p style="margin-bottom:0;">
+        {% if classifier_ready %}
+          Model loaded &middot; {{ classes|length }} classes:
+          {{ classes|join(", ") }}
+        {% else %}
+          Sound classifier isn't loaded &mdash; text-to-speech and speech-to-text still work below.
+        {% endif %}
+      </p>
+    </div>
+    <a class="btn btn-soft btn-sm" href="{{ url_for('dashboard') }}">&larr; Dashboard</a>
+  </div>
+
+  {% if not classifier_ready %}
+  <div class="banner-warn">
+    Couldn't load the sound classifier model{% if classifier_error %}: {{ classifier_error }}{% endif %}.
+    Make sure <code>blind_assist_outputs/</code> with <code>config.json</code> and the trained <code>.h5</code> model
+    sits next to <code>app.py</code>, then restart the server.
+  </div>
+  {% endif %}
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="sound" type="button">Sound classification</button>
+    <button class="tab-btn" data-tab="tts" type="button">Text to speech</button>
+    <button class="tab-btn" data-tab="stt" type="button">Speech to text</button>
+  </div>
+
+  <!-- ============ TAB: SOUND CLASSIFICATION ============ -->
+  <div class="tab-panel active" id="panel-sound">
+    <div class="split">
+      <div>
+        <div class="action-row">
+          <button class="btn btn-soft btn-sm" id="live-record-btn" type="button"
+                  {% if not classifier_ready %}disabled{% endif %}>
+            Record live (5s)
+          </button>
+        </div>
+
+        <div class="dropzone" id="dropzone">
+          <div class="dz-icon">🎵</div>
+          <strong>Drag &amp; drop an audio file here</strong>
+          <p class="dz-sub">wav, mp3, flac, ogg, m4a supported</p>
+          <div class="dz-divider"><span>or</span></div>
+          <label class="btn btn-primary btn-sm" for="audio-file-input" style="cursor:pointer;">
+            Choose file from device
+          </label>
+          <input type="file" id="audio-file-input" accept="audio/*" style="display:none"
+                 {% if not classifier_ready %}disabled{% endif %}>
+          <div class="dz-filename" id="dz-filename"></div>
+        </div>
+
+        <div class="result-title" style="margin-top:22px;">Result</div>
+        <div class="result-box" id="sound-result">
+          <p class="result-empty">Run a file or a live recording to see a prediction here.</p>
+        </div>
+      </div>
+
+      <div class="icon-panel">
+        <div class="result-title">Detected sound</div>
+        <div class="icon-stage" id="icon-stage">
+          <span class="placeholder">🔈</span>
+        </div>
+        <div class="icon-class" id="icon-class">&mdash;</div>
+        <div class="class-pills">
+          {% for c in classes %}<span class="chip">{{ c }}</span>{% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="status-line" id="sound-status"></div>
+  </div>
+
+  <!-- ============ TAB: TEXT TO SPEECH ============ -->
+  <div class="tab-panel" id="panel-tts">
+    <div class="panel" style="max-width:620px;">
+      <div class="field">
+        <label for="tts-lang">Language</label>
+        <select class="input" id="tts-lang">
+          {% for lang in languages %}<option value="{{ lang }}">{{ lang }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="field">
+        <label for="tts-text">Enter text</label>
+        <textarea class="input" id="tts-text" placeholder="Type what you'd like spoken aloud&hellip;"></textarea>
+      </div>
+      <div class="action-row" style="margin-bottom:0;">
+        <button class="btn btn-primary btn-sm" id="tts-speak-btn" type="button">Speak</button>
+        <button class="btn btn-soft btn-sm" id="tts-download-btn" type="button" style="display:none;">Download MP3</button>
+      </div>
+      <audio id="tts-audio" controls style="display:none;"></audio>
+      <div class="status-line" id="tts-status"></div>
+    </div>
+  </div>
+
+  <!-- ============ TAB: SPEECH TO TEXT ============ -->
+  <div class="tab-panel" id="panel-stt">
+    <div class="panel" style="max-width:620px;">
+      <div class="field">
+        <label for="stt-lang">Language</label>
+        <select class="input" id="stt-lang">
+          {% for lang in languages %}<option value="{{ lang }}">{{ lang }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="action-row">
+        <button class="btn btn-primary btn-sm" id="stt-listen-btn" type="button">Start listening</button>
+        <button class="btn btn-soft btn-sm" id="stt-clear-btn" type="button">Clear</button>
+      </div>
+      <div class="result-title">You said</div>
+      <div class="transcript-box" id="stt-transcript" contenteditable="false"></div>
+      <div class="status-line" id="stt-status"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  window.APP_DATA = {
+    sttLangCodes: {{ stt_lang_codes|tojson }},
+    classifierReady: {{ "true" if classifier_ready else "false" }},
+    endpoints: {
+      predictFile: "{{ url_for('api_predict_file') }}",
+      predictLive: "{{ url_for('api_predict_live') }}",
+      tts: "{{ url_for('api_tts') }}",
+      sttLog: "{{ url_for('api_stt_log') }}"
+    }
+  };
+</script>
+<script src="{{ url_for('static', filename='js/recorder.js') }}"></script>
+<script src="{{ url_for('static', filename='js/predict.js') }}"></script>
+{% endblock %}

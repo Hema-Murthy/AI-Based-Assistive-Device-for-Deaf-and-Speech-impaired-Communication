@@ -1,0 +1,25 @@
+{
+  "sr": 22050,
+  "duration": 3.0,
+  "eval_step": 1.5,
+  "n_fft": 1024,
+  "hop_length": 512,
+  "n_mels": 64,
+  "fmin": 20,
+  "fmax": 11025,
+  "n_frames": 130,
+  "mean": -20.987281799316406,
+  "std": 16.880414962768555,
+  "classes": [
+    "Alarm_Clock",
+    "Baby_crying",
+    "Door_knock",
+    "Doorbell",
+    "Fire_alarm",
+    "Phone_ringing",
+    "Security_alarm",
+    "Siren",
+    "Vehicle_horn"
+  ],
+  "model_file": "blind_assist_sound_cnn.h5"
+}
